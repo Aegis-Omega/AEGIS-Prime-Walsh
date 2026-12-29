@@ -1,0 +1,489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=22pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{courier,microtype}
+\usepackage{booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\definecolor{ink}{HTML}{12293D}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{muted}{HTML}{495E70}
+\definecolor{pale}{HTML}{EBF4F2}
+\definecolor{rust}{HTML}{A7421E}
+\definecolor{line}{HTML}{A8BFBB}
+\hypersetup{pdftitle={AEGIS Omega - Robust Prime-Weighted Representations in Arithmetic and Walsh Coordinates},pdfauthor={Tarik Skalić},pdfsubject={Prime twists, robust convex representation, Walsh analysis}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt plus 1pt minus 0.4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}AEGIS \(\boldsymbol{\Omega}\)}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}NUMBER THEORY\enspace / \enspace PRIME-WEIGHTED REPRESENTATIONS}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Tarik Skalić\quad\textcolor{line}{/}\quad 29 December 2026\quad\textcolor{line}{/}\quad Research manuscript}
+\fancyfoot[R]{\sffamily\footnotesize\color{sea}\bfseries\thepage}
+\newcommand{\page}[3]{\clearpage{\sffamily\bfseries\footnotesize\color{sea}#1\enspace / \enspace #2\par}\vspace{.5ex}{\LARGE\bfseries #3\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\thm}[1]{\textbf{\textcolor{sea}{#1.}}\enspace}
+\newcommand{\id}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\small\color{muted}#1\par\endgroup}
+\newcommand{\plate}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\leg}[1]{\left(\frac{#1}{d}\right)}
+\newcommand{\qed}{\hfill\(\square\)}
+\renewcommand{\arraystretch}{1.15}
+\emergencystretch=1.2em
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\color{sea}\sffamily\bfseries AEGIS \(\boldsymbol{\Omega}\)\qquad\footnotesize RESEARCH MANUSCRIPT \hfill 29 DECEMBER 2026\par}
+{\color{sea}\rule{\textwidth}{1pt}\par}
+\vspace{4mm}
+{\fontsize{24}{28}\selectfont\bfseries Robust Prime-Weighted Representations\\
+in Arithmetic and Walsh Coordinates\par}
+\vspace{1.5mm}
+{\sffamily\large Tarik Skalić\par}
+\vspace{3mm}
+\thm{Abstract}We give a robust convex representation theorem for vectors of signed, centred prime-power sums at the 64 even divisors of \(18480\). After deletion of up to \(49\%\) of a prime window, an arbitrary sufficiently small target is attained at a chosen reading by a probability measure with an explicit upper bound on each weight. The same measure then tracks every reading in a quartic cell, simultaneously in the original coordinates and in their normalized Walsh transform. An alternative exact representation uses at most 65 primes. A version for finitely many levels admits every fixed deletion fraction below one half. We determine two sharp norm constants and identify a common extremal Walsh character.
+
+\sub{What the weights must survive}
+Let \(\varepsilon,\eta>0\). Fix a sufficiently large integer \(r\), then a sufficiently large integer \(U\), possibly depending on \(r\). Write
+\[
+ X=r^4,\quad Y=(r+1)^4,\quad \M=\sqrt{X\log X},
+\]
+\vspace{-4pt}\[
+ \D=\{d\ \mathrm{prime}: U<d\le U^{2+\varepsilon},\ d\equiv9239\pmod{18480}\}.
+\]
+An observation \(x_d(p)\in\R^{64}\) may use different sample points and either of two kinds of reading for each pair of prime and coordinate. Section 1 defines both readings.
+\plate{\thm{Order of choices}Choose a common pool \(T\subseteq\D\). After seeing \(T\), an adversary erases a set \(F\). Choose the anchor \(p_0\) and target \(y\). Only then choose the weights. These weights must work for \emph{every} later choice \(p\).
+\[
+  \exists T\quad \forall F\quad \forall p_0,y\quad\exists a\quad\forall p .
+\]
+The denominator in the erasure budget is the size of the original window \(\D\).}
+For \(b=\lfloor 49|\D|/100\rfloor\), the maximum permitted weight is \((b+1-|F|)^{-1}\). Thus every erased index costs at most one unit of the guaranteed support size. For example, with a budget of 49 and 12 erasures the representation still needs at least 38 surviving primes. The guarantee concerns simultaneous readings. The 64 Walsh targets are determined by the 64 arithmetic targets.
+
+\vfill
+{\small\color{muted}\textbf{Scope.} Sections 1--6 present the five formal results and their proof structure. Section 7 gives a complementary calculation of all channel constants. Section 8 describes the Lean statements, their sources and the checks performed.\par}
+
+\page{01}{THE MAIN RESULT}{Two readings of the same signed sum}
+For \(q\ge 1\) and a prime \(d\in\D\), let \(\chi_d\) be the quadratic character modulo \(d\) and \(\Lambda\) the von Mangoldt function. Write
+\[
+ h_{d,q}(j)=\Lambda(j)\one_{j\equiv1\bmod q}\,\chi_d(j),\qquad
+ \Delta_{d,q}=\frac1{\ph(q)}\Re\sum_{\psi\bmod q}
+ \frac{L_*'}{L_*}(1,\psi\chi_d).
+\]
+The sum is over all Dirichlet characters at level \(q\). The product character is taken at level \(qd\). The Lean function \(L_*\) is \id{entL}, with the regularized version for the principal character. In the range \(d>q\) the displayed twists are nonprincipal. The shift equals \(\Re(G_q(d,q,1)-\mathrm{baseG}(q,1))\).
+
+\sub{The unit shift}
+Suppress \(d,q\) on the right. For real \(x\ge1\) and integral \(n\ge1\), respectively, put
+\begin{align}
+ R_{d,q}(x)&=-\sum_{1\le j\le x}(x/j-1)\,h(j)-x\Delta, \label{eq:R}\\
+ V_{d,q}(n)&=-\sum_{1\le j\le n}((n+1)/j-1)\,h(j)-n\Delta
+              =R_{d,q}(n+1)+\Delta. \label{eq:V}
+\end{align}
+Indeed, subtracting the base from the twisted weight gives \(-h\). Summing the discrete slope through \(n\) counts \(h(j)/j\) exactly \(n+1-j\) times. The summand with \(j=n+1\) vanishes. These are \id{realMove} and \id{volMove}. The extra unit at the right endpoint is essential.
+
+For \(i=0,\ldots,63\), write \(i_j\) for bit \(j\), starting with the least significant bit. Our levels and Walsh transform are
+\[
+ q_i=2\cdot2^{i_0}4^{i_1}3^{i_2}5^{i_3}7^{i_4}11^{i_5},\qquad
+ (\WW z)_s=64^{-1}\sum_i (-1)^{\sum_j s_j i_j}z_i.
+\]
+Each \(p(d,i)\) selects \(V_{d,q_i}(n)\) for \(X\le n\le Y\) or \(R_{d,q_i}(x)\) for \(X\le x\le Y+1\), forming \(x_d(p)_i\).
+
+\thm{Theorem 1 \(\,\cdot\,\) Fixed weights}For the eventual \(r,U\) of the introduction, there are \(T\subseteq S\subseteq\D\) with \(|T|\ge(1-1/20000)|S|\). For every finite \(F\subset\mathbb N\) with \(|F|\le b\), every \(p_0\) and every \(\|y\|_\infty\le\M/7100000\), there is a probability vector \(a\) supported on \(T\setminus F\) with \(a_d\le1/(b+1-|F|)\). Put \(z(p)=\sum_d a_d x_d(p)\). Then
+\[
+ z(p_0)=y,\qquad \sum_d a_d\WW x_d(p_0)=\WW y,\qquad
+ \sup_p\max\{\|z(p)-y\|_\infty,\|\WW z(p)-\WW y\|_\infty\}\le\eta\M.
+\]
+The sets also satisfy the simultaneous controls below. Even erased indices outside \(T\) are charged to the budget.
+
+\sub{Why 128 readings share a single target}
+Let \(H_{si}=(-1)^{\sum_j s_j i_j}\). Orthogonality gives \(H^2=64I\), and hence \(\WW^2=I/64\). In particular \(\WW\) is invertible. The joint target lives on the graph of \(y\mapsto\WW y\), a 64-dimensional subspace of \(\R^{128}\). Taking the average first or applying the transform first gives exactly the same point.
+
+\page{02}{SIMULTANEOUS CONTROL}{What is fixed before a deletion?}
+\thm{Theorem 2 \(\,\cdot\,\) Sparse balance}For each \(\varepsilon>0\), eventually in \(r\), then eventually in \(U\), one may choose \(S\) so that after any \(|F|\le b\) and for any reading \(p\), the origin is a strictly positive convex combination of rows \(x_d(p)\) indexed by at most 65 distinct \(d\in S\setminus F\). This assertion allows a new combination at each reading.
+
+\thm{Theorem 3 \(\,\cdot\,\) General levels}Let \(m>0\) and let \(l_i>0\) have distinct effective levels \(n_i=\lcm(2,l_i)\). For every \(\varepsilon>0\) and \(0<c<1/2\) there is \(t>0\) such that, in the same eventual order, a common \(S\) satisfies both conclusions below. Use \(l_i\) in the readings.
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\topsep}{0pt}
+\item For each nonzero \(w\in\R^m\), more than \(c|\D|\) primes in \(S\) satisfy
+\(w^\top x_d(p)\ge t\|w\|_1\M\) for \emph{every} \(p\). These primes may depend on \(w\).
+\item For \(|F|\le c|\D|\), let \(u_{di}\) be within \(e\ge0\) of some allowed reading for each surviving pair. Every \(y\) with \(|y_i|+e\le t\M\) is a positive convex combination of at most \(m+1\) distinct surviving rows \(u_d\).
+\end{itemize}
+
+\sub{The stronger Lean quantifiers}
+The predicate \id{OnOneCell} packages significantly more than the existence of \(S\). Here is the order of its additional controls. First fix constants \(0<c_0<1/64,\ 0<\delta<1\) and \(C,L,W>0\). For every bound \(Q\) on the levels there are \(T_0>0,R_0\ge0\). For \(\sigma\le1,\ H\ge0,\ \beta>1/2,\ 0<\gamma<\sigma-1/2\), choose \(A,B>0,\ V_0,Z_0\ge0\). These constants precede \(r,U\).
+
+After these cutoffs, take any finite complex array \(a_{jn}\) with columns indexed by positive \(n\) whose odd part is \(v_n^2 b_n\), with \(b_n\) squarefree and \(v_n,b_n\le U\). For every \(1\le N_0\le U\) the pool \(S\) may depend on these data. It is nonempty, has \(|S|\ge(1-\delta/2)|\D|\), satisfies \(U^{2+\varepsilon}\le |S|L\log U\), and obeys for every \(d\in S\)
+\[
+ \sum_j\left|\sum_n a_{jn}\chi_d(n)\right|^2
+ \le C\sum_{j,b}\left|\sum_{n:\, b_n=b} a_{jn}\right|^2 .
+\]
+Grouping precedes squaring. Here \(\chi_d(2)=1\) since \(d\equiv7\bmod8\), and \(d>U\). The same \(S\) comes with a one-row mean bound, a variance estimate, simultaneous strip controls at \(q\le Q\) and bounds for short and full readings. These are the conclusions \id{Pool}, \id{Inputs}, \id{VarianceBound} and \id{Focus} in the attached statement. In particular, nonvanishing there concerns the selected twists at bounded height \(|\Im s|\le H\) and \(\Re s\ge\sigma\).
+
+\sub{The mean estimate used in the transfer}
+For any one row of coefficients \(u_n\) meeting the same support rule, \id{RowMean} gives, simultaneously for all such rows on the selected \(S\),
+\[
+ \frac{1}{|S|}\sum_{d\in S}
+ \left|\sum_n u_n\chi_d(n)\right|^2
+ \le W \sum_b\left|\sum_{n:\,b_n=b}u_n\right|^2.
+\]
+For prime indices in \((18480,U]\) the labels are the primes themselves. The right side then reduces to \(W\sum_p |u_p|^2\). This is the estimate needed to bound a tail on the same pool that carries the original array.
+
+\page{03}{THE PRIME WINDOW}{A positive fraction in every direction}
+For \(N\ge X\) consider the simpler prime sum
+\[
+ C_q(d)=\sum_{\substack{18480<p\le N,\ p\ {\rm prime}\\p\equiv1\bmod q}}
+                 (\log p)\min(1,X/p)\,\chi_d(p).
+\]
+Its positive sign is deliberate. Section 4 explains how the centring in \eqref{eq:R} produces this sign. We first prove the directional estimate for \(C\).
+
+\sub{A large column of the divisibility matrix}
+Let \(M\) be an even multiple of all levels. Put \(Z_{ji}=\one_{n_i\mid n_j}\). Ordering distinct \(n_i\) increasingly makes \(Z\) unit lower triangular, so
+\[
+ \|w\|_1\le A\|Zw\|_\infty
+\]
+for some finite \(A>0\). Fix \(w\ne0\), and take \(j\) where \(|b_j|=\|Zw\|_\infty\), \(b=Zw\). A residue \(a_j\bmod M\) can be chosen with \(a_j\) a unit and \(\gcd(a_j-1,M)=n_j\). Indeed, use \(1+n_j v\) with \(v\) and \(1+n_jv\) both units. Modulo each odd prime dividing \(M\) at most two values are forbidden, and modulo 2 the even factor \(n_j\) permits \(v=1\). Apply the Chinese remainder theorem.
+
+For \(p\equiv a_j\bmod M\) the coefficient of \(\chi_d(p)\) in \(w^\top C(d)\) is exactly \(b_j(\log p)\min(1,X/p)\). By the prime number theorem in this fixed progression there is, for all sufficiently large \(X\), a set \(J\) of such primes in \((X/k_0,X]\) above 18480 with
+\[
+ |J|\log X\ \ge\ X/(2\ph(M)),\qquad
+ |b_j|\log p\ \ge\ h:= |b_j|(\log X)/2.
+\]
+Here \(k_0>2\) can be fixed. The finite list of columns allows one threshold.
+
+\sub{A uniform small-ball estimate}
+Replace the symbols at primes \(p\in(18480,N]\) by fair independent signs. Denote the resulting projection by \(L\). Orient its sign so the coefficients on \(J\) are positive, then condition on all other signs. Along any increasing chain of subsets of \(J\), consecutive sums differ by at least \(2h\). The subsets giving values in \((-u,u)\) therefore form a union of at most \(\lceil u/h\rceil\) antichains, by grouping them by longest chain length. Sperner's theorem and the central binomial estimate in \id{middle_layer} give
+\[
+ \Pr(|L|<u)\le\frac{u+h}{h\sqrt{3|J|/2}},\qquad u=t\|w\|_1\M .
+\]
+The right side is at most \(4tA\sqrt{\ph(M)}+o(1)\) uniformly in \(w\). By symmetry the share with \(L\ge u\) exceeds \(c\) whenever
+\begin{equation}
+                 2c+4tA\sqrt{\ph(M)}<1. \label{eq:slack}
+\end{equation}
+For fixed \(X,N\), quadratic reciprocity fixes the sign correction modulo 4. The Chinese remainder theorem and prime equidistribution give the uniform cube law as \(U\) grows. There are only finitely many subsets of this cube, even when \(w\) varies continuously. This yields a common \(U\) in \id{uniform_gates} and \id{row_law}.
+
+\page{04}{ANALYTIC TRANSFER}{From the prime sum to every cell reading}
+The analytic estimates used here are theorems in the accompanying development. We specify the input, the error terms and how the cutoffs are chosen. The construction of the common pool is in \id{quadratic_focus} and \id{row_ready}.
+
+\sub{Where the sign changes}
+Write \(E(k)=\Delta+\sum_{1\le j\le k}h(j)/j\), the real part of \id{residualG} at 1. At the left endpoint the exact finite identity is
+\[
+ R_{d,q}(X)=\sum_{j\le X}h(j)-XE(X)
+ =\sum_{j\le X}h(j)+X\sum_{X<j\le U}h(j)/j-XE(U).
+\]
+The prime part through \(N\) above 18480 is \(C_q(d)\). Small primes, higher powers, the remaining tail and the endpoint error must still be controlled. This computation explains why the signed class enters the projection with a plus sign.
+
+\sub{The estimates used}
+Let \(\M_q=\M/\sqrt{\ph(q)}\) and \(D_X=Y-X+1\). For \(k\ge X\ge18480\) set
+\[
+ \rho_d(k)=\left|\sum_{\substack{k<p\le U,\ p\ {\rm prime}\\p\equiv1\bmod q}}
+               \frac{\log p}{p}\chi_d(p)\right|+\frac{C_1}{\sqrt{k}} .
+\]
+With \(Y\le N\le U\) and \(D_X\le X\), the lemma \id{peak_error} bounds the error of either reading relative to \(C_q(d)\), uniformly on its entire interval, by
+\begin{equation}
+ \underbrace{C_2\sqrt X+2B+2XB/U^\gamma}_{\text{initial terms}}
+ \quad+\quad\underbrace{\sum_{k=X}^{Y}\rho_d(k)}_{\text{motion}}
+ \quad+\quad\underbrace{X\rho_d(N)}_{\text{tail}}. \label{eq:peak}
+\end{equation}
+Here \(C_1,C_2\) are the explicit \id{clipFee} and \id{earlyPrice} at the prime-power bound. The common pool supplies \id{AtLevel} and \id{RowMean}. By \id{RowMean.trim_intervals} and \id{dense_peak}, outside at most a fraction \(\alpha\) of \(S\), the last two terms individually have squares bounded by
+\[
+ \frac{2C_3(4+\log(N+3))}{\alpha}
+       \left(\frac{D_X^2}{X}\right),\qquad
+ \frac{2C_3(4+\log(N+3))}{\alpha}
+       \left(\frac{X^2}{N}\right),
+\]
+respectively, with \(C_3=\text{\id{tailFactor}}(K,W)\) for the power and mean bounds.
+
+\sub{The order of limits}
+Given \(v,\alpha>0\), choose \(N=kX\) with integer \(k\) large and fixed. After division by \(\M_q^2\) the tail bound is \(O_q(1/k)\) and the motion bound tends to zero since \(D_X/X\to0\). Then take \(r\) large and \(U\) large enough that \(N\le U\) and \(\sqrt X\le U^\gamma\). Each term in \eqref{eq:peak} is at most \(v\M_q\) on the retained set. This is \id{peak_budget}. The uniform cube step also depends on \(N\), and gives no asserted polynomial relation between \(U\) and \(r\).
+
+\page{05}{THE CONVEX ARGUMENT}{From directional counts to one law}
+Strict slack in \eqref{eq:slack} allows the replacements \(c\mapsto c+m\delta\) and \(t\mapsto t+3\delta\) for sufficiently small \(\delta>0\). Take \(v=\delta\) in Section 4. The loss moving from \(\D\) to \(S\) is at most \(\delta/2\) of \(\D\). The additional loss for each level is at most \(\delta/2\) of \(S\). Intersecting the \(m\) good sets with a winning direction costs at most \(m\delta|\D|\). The projection changes by at most \(3\delta\M\|w\|_1\). This proves the first assertion of Theorem 3 by \id{every_row_at}.
+
+\sub{The 64 levels}
+Use \(M=18480,\ \ph(M)=3840,\ A=567\) from Section 6, \(t=1/7100000\), and temporarily \(c'=49/100+1/20000\). Even replacing \(\sqrt{3840}\) by 62 leaves
+\[
+ 1-2c'-4\cdot567\cdot62/7100000=337/3550000>0.
+\]
+Repeat the motion estimate with \(v=\eta/6\) and loss \(1/2560000\) per level in \(S\). On the intersection \(T\), any two readings of a coordinate differ by at most \(\eta\M\). The loss \(64/2560000<1/20000\) leaves more than \(49|\D|/100\) winners for each direction. This is \id{h64_controlled}.
+
+\sub{A cap from convex separation}
+Fix the deletion set and let \(K=b+1-|F|\). Suppose \(u_d\) differs coordinatewise from allowed readings by at most \(e\), and \(|y_i|+e\le t\M\). In each nonzero direction \(w\), at least \(K\) survivors satisfy
+\[
+ w^\top u_d\ge(t\M-e)\|w\|_1\ge w^\top y.
+\]
+Thus \(y\) belongs to the convex hull of the averages over all \(K\)-element subsets of survivors. Otherwise a strict separating functional would contradict the displayed inequality for the average of \(K\) winners. A convex combination of their uniform laws has each weight at most \(1/K\). Independently, Carathéodory's theorem gives a positive representation on at most \(m+1\) rows. With just one winner per direction this proves the second part of Theorem 3 and gives Theorem 2 in dimension 64.
+
+Set \(u_d=x_d(p_0)\) and \(e=0\). The capped law is exact at the anchor, and its later displacement is at most \(\sum_d a_d\,\eta\M=\eta\M\) in the sup norm. Linearity and \(\|\WW\|_{\infty\to\infty}=1\) give both Walsh statements of Theorem 1.\qed
+
+\plate{\thm{A useful distinction}For \(|\D|\ge133\) and \(F=\varnothing\), the cap forces at least 66 positive weights. The sparse and capped witnesses then have to be different. This is consistent with the two existential quantifiers in \id{Dispersed}.}
+
+\sub{A support guarantee between the two extremes}
+If the actual erasure fraction is bounded by \(\theta\le49/100\), then the law from Theorem 1 also satisfies
+\[
+ \left(\sum_d a_d^2\right)^{-1}\ge K\ge
+ 1+\left\lfloor(49/100-\theta)|\D|\right\rfloor .
+\]
+The first bound follows from \(\sum_d a_d^2\le(\max_d a_d)\sum_d a_d\). The second follows by subtracting the two integer budgets. In particular, any fixed slack in the deletion fraction guarantees effective support growing linearly with the window size.
+
+\page{06}{SHARP CONSTANTS}{One alternating character, two norm problems}
+On the 64 levels write \(Z_{ji}=\one_{q_i\mid q_j}\) and
+\[
+ G_{ij}=\frac{1}{\ph(\lcm(q_i,q_j))}.
+\]
+The entry \(G_{ij}\) is the fraction of units modulo \(18480\) congruent to 1 at both levels. Indeed, the unit group projects onto the units modulo each divisor. Thus \(G\) is the Gram matrix of the 64 congruence indicators in the uniform measure on units.
+
+\thm{Theorems 4 and 5}The least constants in the following inequalities for all \(w\in\R^{64}\) are exactly the displayed values.
+\[
+ \|w\|_1\le567\,\|Zw\|_\infty,\qquad
+ \|w\|_1^2\le931840\,w^\top G w .
+\]
+Here is a finite product proof. In the divisor \(q_i/2\) the exponent of 2 is \(a=i_0+2i_1\), and the four odd exponents are \(i_2,\ldots,i_5\). The divisor poset is a product of one four-point chain and four two-point chains. In this ordering \(Z\) is a tensor product of lower triangular summation matrices. Each inverse takes first differences with a 1 on the diagonal and \(-1\) immediately below.
+
+The factors of \(G\) have entries \(2^{-\max(a,b)}\) on the first chain and \((p-1)^{-\max(a,b)}\) on a binary chain for \(p=3,5,7,11\). Each is positive definite, since a strictly decreasing positive sequence \(f_j\) gives
+\( f_{\max(a,b)}=\sum_{j\ge a,b}(f_j-f_{j+1})\) on setting the next term after the end to zero. Direct multiplication gives the corresponding inverse factors
+\[
+ K_2=\begin{pmatrix}
+ 2&-2&0&0\\ -2&6&-4&0\\0&-4&12&-8\\0&0&-8&16
+ \end{pmatrix},\qquad
+ K_p=\frac{p-1}{p-2}\begin{pmatrix}1&-1\\-1&p-1\end{pmatrix}.
+\]
+
+\sub{Why Walsh mask 61 appears}
+Let \(\lambda_i=(-1)^{a+i_2+i_3+i_4+i_5}\). This is the Liouville value at \(q_i/2\). Only the parity of \(a\) matters. Consequently \(\lambda_i=(-1)^{i_0+i_2+i_3+i_4+i_5}\), row \(61=(111101)_2\) of the unnormalized Walsh matrix. Bit 1 represents a factor 4 and disappears.
+
+Conjugating either \(Z^{-1}\) or \(G^{-1}\) by \(\diag(\lambda)\) makes every entry nonnegative. Therefore the norm \(\|Z^{-1}\|_{\infty\to1}\) is the sum of the absolute entries of \(Z^{-1}\), attained on input \(\lambda\). It is \(7\cdot3^4=567\). Likewise,
+\[
+ \sup_{w\ne0}\frac{\|w\|_1^2}{w^\top Gw}
+ =\max_{v_i=\pm1}v^\top G^{-1}v
+ =\lambda^\top G^{-1}\lambda
+ =64\prod_{p=3,5,7,11}\frac{(p-1)(p+2)}{p-2}=931840 .
+\]
+The first equality is duality in the \(G\)-inner product. The two extremizing inputs can be taken to be \(Z^{-1}\lambda\) and \(G^{-1}\lambda\), respectively.\qed
+
+\page{07}{CHANNEL PROFILE}{Sharp bounds for all 64 Walsh readings}
+Let \(h_s\) be the sign vector of Walsh mask \(s\), with \(b=s\bmod4\). Write \(e_p\) for its four bits corresponding to the odd primes \(p=3,5,7,11\). Define
+\[
+ R_s=\sup_{\|Zw\|_\infty\le1}|h_s^\top w|,\qquad
+ D_s=\sup_{w\ne0}\frac{|h_s^\top w|^2}{w^\top G w}.
+\]
+The tensor factors in Section 6 give closed formulae, with the four entries indexed from zero,
+\begin{align*}
+ R_s&=\|Z^{-\top}h_s\|_1=(1,7,3,5)_b\prod_{p}3^{e_p},\\
+ D_s&=h_s^\top G^{-1}h_s=(8,64,24,48)_b
+       \prod_p(p-1)\left(\frac{p+2}{p-2}\right)^{e_p}.
+\end{align*}
+For the first identity a transposed first difference contributes one plus twice the number of sign changes on its chain. Set \(Zw=\sg(Z^{-\top}h_s)\), choosing either sign at zero. For the second identity use \(w=G^{-1}h_s\) and multiply the local quadratic values selected by the bits. These witnesses prove sharpness for every mask.
+
+\begin{center}
+\begin{tikzpicture}[x=0.203cm,y=1cm,font=\sffamily\scriptsize]
+\node[left,text=ink] at (-1.2,1.97) {$R_s/567$};
+\draw[line] (-.8,1.52) -- (63.9,1.52);
+\draw[line,dotted] (-.8,2.42) -- (63.9,2.42);
+\fill[sea] (-0.33,1.52) rectangle (0.33,1.521587);
+\fill[sea] (0.67,1.52) rectangle (1.33,1.531111);
+\fill[sea] (1.67,1.52) rectangle (2.33,1.524762);
+\fill[sea] (2.67,1.52) rectangle (3.33,1.527937);
+\fill[sea] (3.67,1.52) rectangle (4.33,1.524762);
+\fill[sea] (4.67,1.52) rectangle (5.33,1.553333);
+\fill[sea] (5.67,1.52) rectangle (6.33,1.534286);
+\fill[sea] (6.67,1.52) rectangle (7.33,1.543810);
+\fill[sea] (7.67,1.52) rectangle (8.33,1.524762);
+\fill[sea] (8.67,1.52) rectangle (9.33,1.553333);
+\fill[sea] (9.67,1.52) rectangle (10.33,1.534286);
+\fill[sea] (10.67,1.52) rectangle (11.33,1.543810);
+\fill[sea] (11.67,1.52) rectangle (12.33,1.534286);
+\fill[sea] (12.67,1.52) rectangle (13.33,1.620000);
+\fill[sea] (13.67,1.52) rectangle (14.33,1.562857);
+\fill[sea] (14.67,1.52) rectangle (15.33,1.591429);
+\fill[sea] (15.67,1.52) rectangle (16.33,1.524762);
+\fill[sea] (16.67,1.52) rectangle (17.33,1.553333);
+\fill[sea] (17.67,1.52) rectangle (18.33,1.534286);
+\fill[sea] (18.67,1.52) rectangle (19.33,1.543810);
+\fill[sea] (19.67,1.52) rectangle (20.33,1.534286);
+\fill[sea] (20.67,1.52) rectangle (21.33,1.620000);
+\fill[sea] (21.67,1.52) rectangle (22.33,1.562857);
+\fill[sea] (22.67,1.52) rectangle (23.33,1.591429);
+\fill[sea] (23.67,1.52) rectangle (24.33,1.534286);
+\fill[sea] (24.67,1.52) rectangle (25.33,1.620000);
+\fill[sea] (25.67,1.52) rectangle (26.33,1.562857);
+\fill[sea] (26.67,1.52) rectangle (27.33,1.591429);
+\fill[sea] (27.67,1.52) rectangle (28.33,1.562857);
+\fill[sea] (28.67,1.52) rectangle (29.33,1.820000);
+\fill[sea] (29.67,1.52) rectangle (30.33,1.648571);
+\fill[sea] (30.67,1.52) rectangle (31.33,1.734286);
+\fill[sea] (31.67,1.52) rectangle (32.33,1.524762);
+\fill[sea] (32.67,1.52) rectangle (33.33,1.553333);
+\fill[sea] (33.67,1.52) rectangle (34.33,1.534286);
+\fill[sea] (34.67,1.52) rectangle (35.33,1.543810);
+\fill[sea] (35.67,1.52) rectangle (36.33,1.534286);
+\fill[sea] (36.67,1.52) rectangle (37.33,1.620000);
+\fill[sea] (37.67,1.52) rectangle (38.33,1.562857);
+\fill[sea] (38.67,1.52) rectangle (39.33,1.591429);
+\fill[sea] (39.67,1.52) rectangle (40.33,1.534286);
+\fill[sea] (40.67,1.52) rectangle (41.33,1.620000);
+\fill[sea] (41.67,1.52) rectangle (42.33,1.562857);
+\fill[sea] (42.67,1.52) rectangle (43.33,1.591429);
+\fill[sea] (43.67,1.52) rectangle (44.33,1.562857);
+\fill[sea] (44.67,1.52) rectangle (45.33,1.820000);
+\fill[sea] (45.67,1.52) rectangle (46.33,1.648571);
+\fill[sea] (46.67,1.52) rectangle (47.33,1.734286);
+\fill[sea] (47.67,1.52) rectangle (48.33,1.534286);
+\fill[sea] (48.67,1.52) rectangle (49.33,1.620000);
+\fill[sea] (49.67,1.52) rectangle (50.33,1.562857);
+\fill[sea] (50.67,1.52) rectangle (51.33,1.591429);
+\fill[sea] (51.67,1.52) rectangle (52.33,1.562857);
+\fill[sea] (52.67,1.52) rectangle (53.33,1.820000);
+\fill[sea] (53.67,1.52) rectangle (54.33,1.648571);
+\fill[sea] (54.67,1.52) rectangle (55.33,1.734286);
+\fill[sea] (55.67,1.52) rectangle (56.33,1.562857);
+\fill[sea] (56.67,1.52) rectangle (57.33,1.820000);
+\fill[sea] (57.67,1.52) rectangle (58.33,1.648571);
+\fill[sea] (58.67,1.52) rectangle (59.33,1.734286);
+\fill[sea] (59.67,1.52) rectangle (60.33,1.648571);
+\fill[rust] (60.67,1.52) rectangle (61.33,2.420000);
+\fill[sea] (61.67,1.52) rectangle (62.33,1.905714);
+\fill[ink] (62.67,1.52) rectangle (63.33,2.162857);
+\node[left,text=ink] at (-1.2,0.69) {$D_s/931840$};
+\draw[line] (-.8,0.24) -- (63.9,0.24);
+\draw[line,dotted] (-.8,1.1400000000000001) -- (63.9,1.1400000000000001);
+\fill[sea] (-0.33,0.24) rectangle (0.33,0.243709);
+\fill[sea] (0.67,0.24) rectangle (1.33,0.269670);
+\fill[sea] (1.67,0.24) rectangle (2.33,0.251126);
+\fill[sea] (2.67,0.24) rectangle (3.33,0.262253);
+\fill[sea] (3.67,0.24) rectangle (4.33,0.258544);
+\fill[sea] (4.67,0.24) rectangle (5.33,0.388352);
+\fill[sea] (5.67,0.24) rectangle (6.33,0.295632);
+\fill[sea] (6.67,0.24) rectangle (7.33,0.351264);
+\fill[sea] (7.67,0.24) rectangle (8.33,0.248654);
+\fill[sea] (8.67,0.24) rectangle (9.33,0.309231);
+\fill[sea] (9.67,0.24) rectangle (10.33,0.265962);
+\fill[sea] (10.67,0.24) rectangle (11.33,0.291923);
+\fill[sea] (11.67,0.24) rectangle (12.33,0.283269);
+\fill[sea] (12.67,0.24) rectangle (13.33,0.586154);
+\fill[sea] (13.67,0.24) rectangle (14.33,0.369808);
+\fill[sea] (14.67,0.24) rectangle (15.33,0.499615);
+\fill[sea] (15.67,0.24) rectangle (16.33,0.246676);
+\fill[sea] (16.67,0.24) rectangle (17.33,0.293407);
+\fill[sea] (17.67,0.24) rectangle (18.33,0.260027);
+\fill[sea] (18.67,0.24) rectangle (19.33,0.280055);
+\fill[sea] (19.67,0.24) rectangle (20.33,0.273379);
+\fill[sea] (20.67,0.24) rectangle (21.33,0.507033);
+\fill[sea] (21.67,0.24) rectangle (22.33,0.340137);
+\fill[sea] (22.67,0.24) rectangle (23.33,0.440275);
+\fill[sea] (23.67,0.24) rectangle (24.33,0.255577);
+\fill[sea] (24.67,0.24) rectangle (25.33,0.364615);
+\fill[sea] (25.67,0.24) rectangle (26.33,0.286731);
+\fill[sea] (26.67,0.24) rectangle (27.33,0.333462);
+\fill[sea] (27.67,0.24) rectangle (28.33,0.317885);
+\fill[sea] (28.67,0.24) rectangle (29.33,0.863077);
+\fill[sea] (29.67,0.24) rectangle (30.33,0.473654);
+\fill[sea] (30.67,0.24) rectangle (31.33,0.707308);
+\fill[sea] (31.67,0.24) rectangle (32.33,0.245357);
+\fill[sea] (32.67,0.24) rectangle (33.33,0.282857);
+\fill[sea] (33.67,0.24) rectangle (34.33,0.256071);
+\fill[sea] (34.67,0.24) rectangle (35.33,0.272143);
+\fill[sea] (35.67,0.24) rectangle (36.33,0.266786);
+\fill[sea] (36.67,0.24) rectangle (37.33,0.454286);
+\fill[sea] (37.67,0.24) rectangle (38.33,0.320357);
+\fill[sea] (38.67,0.24) rectangle (39.33,0.400714);
+\fill[sea] (39.67,0.24) rectangle (40.33,0.252500);
+\fill[sea] (40.67,0.24) rectangle (41.33,0.340000);
+\fill[sea] (41.67,0.24) rectangle (42.33,0.277500);
+\fill[sea] (42.67,0.24) rectangle (43.33,0.315000);
+\fill[sea] (43.67,0.24) rectangle (44.33,0.302500);
+\fill[sea] (44.67,0.24) rectangle (45.33,0.740000);
+\fill[sea] (45.67,0.24) rectangle (46.33,0.427500);
+\fill[sea] (46.67,0.24) rectangle (47.33,0.615000);
+\fill[sea] (47.67,0.24) rectangle (48.33,0.249643);
+\fill[sea] (48.67,0.24) rectangle (49.33,0.317143);
+\fill[sea] (49.67,0.24) rectangle (50.33,0.268929);
+\fill[sea] (50.67,0.24) rectangle (51.33,0.297857);
+\fill[sea] (51.67,0.24) rectangle (52.33,0.288214);
+\fill[sea] (52.67,0.24) rectangle (53.33,0.625714);
+\fill[sea] (53.67,0.24) rectangle (54.33,0.384643);
+\fill[sea] (54.67,0.24) rectangle (55.33,0.529286);
+\fill[sea] (55.67,0.24) rectangle (56.33,0.262500);
+\fill[sea] (56.67,0.24) rectangle (57.33,0.420000);
+\fill[sea] (57.67,0.24) rectangle (58.33,0.307500);
+\fill[sea] (58.67,0.24) rectangle (59.33,0.375000);
+\fill[sea] (59.67,0.24) rectangle (60.33,0.352500);
+\fill[rust] (60.67,0.24) rectangle (61.33,1.140000);
+\fill[sea] (61.67,0.24) rectangle (62.33,0.577500);
+\fill[ink] (62.67,0.24) rectangle (63.33,0.915000);
+\node[below,text=muted] at (0,.16) {0};
+\node[below,text=muted] at (8,.16) {8};
+\node[below,text=muted] at (16,.16) {16};
+\node[below,text=muted] at (24,.16) {24};
+\node[below,text=muted] at (32,.16) {32};
+\node[below,text=muted] at (40,.16) {40};
+\node[below,text=muted] at (48,.16) {48};
+\node[below,text=muted] at (56,.16) {56};
+\node[below,text=rust] at (61,.16) {\bfseries 61};
+\node[below,text=muted] at (-4.4,.16) {Mask};
+\node[above,text=rust,anchor=south east] at (61.8,2.42) {\bfseries Common maximum};
+\end{tikzpicture}\par
+{\small\color{muted}Each bar is a fraction of its row maximum. Mask numbers are zero-based.}
+\end{center}
+Every odd-prime multiplier increases strictly when its bit is set. The first-chain maximum is unique at \(b=1\) in both formulae. Thus \(s=61\) is the unique maximizing Walsh mask in both problems. Among the masks with all odd bits set, the next largest is \(s=63\). Dropping an odd bit reduces \(R_s\) by a factor 3 or \(D_s\) by at least \(13/9>4/3\), so 63 is also the runner-up overall.
+
+\plate{\thm{The normalized channel}The best constants for the arithmetic quantities actually appearing in \(\WW\) are
+\[
+ |(\WW w)_{61}|\le \frac{567}{64}\|Zw\|_\infty,\qquad
+ |(\WW w)_{61}|^2\le\frac{455}{2}\,w^\top Gw .
+\]
+For mask 63 these two constants are \(405/64\) and \(1365/8\).}
+
+\sub{Why the deletion range cannot include one half}
+For any fixed permitted reading and any nonzero direction, the two open half-spaces determined by its sign are disjoint. One contains at most \(\lfloor|\D|/2\rfloor\) primes from \(S\). Erase those indices. In the corresponding orientation all surviving projections are nonpositive. A target with positive projection in an arbitrarily small box around the origin is now impossible, even at zero measurement error. Thus the endpoint fails for the all-target conclusion, although this argument alone says nothing about the zero target.
+
+\page{08}{FORMAL STATEMENTS AND SOURCES}{What the comparison establishes}
+The five public theorems in \id{Solution.lean} are in the namespace \id{AegisSubmission}. Each applies an original theorem from \id{AegisOmega.KernelMean.Packet.Dyadic}. The following index matches this manuscript to the exact formal statements.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textsf{Result} & \textsf{Lean declaration} & \textsf{Main proof unit}\\
+\midrule
+1 & \id{h64_fixed} & Forms, with Mixtures and Directions \\
+2 & \id{h64_balance} & Mixtures \\
+3 & \id{many_centres} & Mixtures and Directions \\
+4 & \id{bagua_optimal} & Extremal \\
+5 & \id{bagua_gram_optimal} & Gram \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\sub{Proof boundaries}
+The formal proofs include the analytic estimates cited in Section 4, with their precise constants and quantifiers. The five targets use 177 original source modules, reorganized into 17 Lean modules. The common problem statement was compiled separately. It includes five intentional proof holes. The solution depends only on the three standard axioms \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
+
+Local checks used Lean 4.37.0-rc1 and Mathlib at \id{31ce06eaadf4}. The Lean comparator accepted the two prepared exports. The solution closure was also checked with \id{leanchecker --fresh}, \id{con-ron} and NanoDa. The replay covers the declarations needed by these proofs, with supporting kernel metadata. A negative control replacing \(49/100\) by \(50/100\) only in the witness count was rejected. The evidence archive identifies the precise inputs and commands.
+
+The finite product derivations in Sections 6--7 are an alternative exposition. The auxiliary Lean file \id{Mask61.lean} proves the mask identity, both normalized bounds and attainment. The full profile, uniqueness and the deletion endpoint argument are proofs on paper. An independent rational calculation verifies every channel. These supplementary results are outside the five comparison targets.
+
+\sub{Sources and attribution}
+\textbf{[1]} T. Skalić, \emph{Jedna raspodjela za 64 aritmetička očitanja i 64 Walshova kanala}, AEGIS Forms notes, 28 December 2026, \S\S1--4. The corresponding Arithmetic, Corners, Peaks, Levels and Forms archives are identified by SHA-256 in the source and evidence.
+
+\textbf{[2]} The Formal Conjectures Authors and AEGIS contributors, analytic source modules listed in \id{NOTICE} and \id{ORIGINS.tsv}. The AEGIS notes credit Alpöge and collaborators for six matching definitions and the quadratic-twist and truncated Möbius theta ideas. The extraction uses Mathlib as its sole external Lean import.
+
+\textbf{[3]} The Lean and Mathlib communities, Lean 4 and \emph{The Lean mathematical library}, pinned by the supplied toolchain and manifest.
+
+\note{The project records agent assistance in formalization, extraction, verification and drafting. This is a research manuscript for review. The checks are local. No polynomial sampling threshold, independent priority determination or registry acceptance is asserted.}
+\end{document}

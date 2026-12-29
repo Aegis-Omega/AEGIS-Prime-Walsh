@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AegisSubmission.h64_fixed",
+    "AegisSubmission.h64_balance",
+    "AegisSubmission.bagua_optimal",
+    "AegisSubmission.bagua_gram_optimal",
+    "AegisSubmission.many_centres"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

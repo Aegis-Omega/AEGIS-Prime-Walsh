@@ -1,0 +1,18 @@
+name: Palomar mechanical preflight Prime–Walsh
+on:
+  push:
+    branches: [palomar-preflight-prime-walsh]
+    paths: [.github/workflows/palomar-prime-walsh.yml]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: Aegis-Omega/AEGIS-Prime-Walsh
+      commit: 90b3c4fd1ac79c091f0599a0a0a4c0efce0f354a
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: aegispw00001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
